@@ -4,78 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ラボ・ロジカ（LAB LOGICA）- バーチャル理科室</title>
-  <link id="appFavicon" rel="icon" type="image/png" href="">
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
-  <link id="appleTouchIconPre" rel="apple-touch-icon-precomposed" href="">
+  <link rel="icon" type="image/png" href="lab-logica-icon-1024x1024.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="lab-logica-icon-1024x1024.png">
+  <link rel="apple-touch-icon-precomposed" href="lab-logica-icon-1024x1024.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ラボ・ロジカ">
-  <script>
-  (function(){
-    try {
-      var c = document.createElement('canvas');
-      c.width = 180; c.height = 180;
-      var ctx = c.getContext('2d');
-      if (!ctx) return;
-      if (!ctx.roundRect) {
-        ctx.roundRect = function(x, y, w, h, r) {
-          r = Math.min(r || 0, w / 2, h / 2);
-          this.moveTo(x + r, y);
-          this.lineTo(x + w - r, y);
-          this.quadraticCurveTo(x + w, y, x + w, y + r);
-          this.lineTo(x + w, y + h - r);
-          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-          this.lineTo(x + r, y + h);
-          this.quadraticCurveTo(x, y + h, x, y + h - r);
-          this.lineTo(x, y + r);
-          this.quadraticCurveTo(x, y, x + r, y);
-        };
-      }
-      ctx.scale(180 / 1024, 180 / 1024);
-      var W = 1024, H = 1024;
-      var bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0.0, '#06b6d4'); bg.addColorStop(0.45, '#2563eb'); bg.addColorStop(1.0, '#7c3aed');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      var aura = ctx.createRadialGradient(W * 0.5, H * 0.54, 40, W * 0.5, H * 0.54, 420);
-      aura.addColorStop(0.0, 'rgba(52, 211, 153, 0.35)'); aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.15)'); aura.addColorStop(1.0, 'rgba(124, 58, 237, 0.0)');
-      ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
-      ctx.save();
-      ctx.translate(W / 2 + 8, H / 2 + 12);
-      ctx.rotate(24 * Math.PI / 180);
-      var tubeW = 192, tubeR = 96, topY = -270, botY = 290;
-      ctx.beginPath();
-      ctx.moveTo(-tubeW / 2, topY + 20); ctx.lineTo(-tubeW / 2, botY - tubeR);
-      ctx.arc(0, botY - tubeR, tubeR, Math.PI, 0, true); ctx.lineTo(tubeW / 2, topY + 20); ctx.closePath();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)'; ctx.fill();
-      ctx.save();
-      var pad = 14, innerW = tubeW - pad * 2, innerR = innerW / 2;
-      ctx.beginPath();
-      ctx.moveTo(-innerW / 2, topY + 20); ctx.lineTo(-innerW / 2, botY - tubeR);
-      ctx.arc(0, botY - tubeR, innerR, Math.PI, 0, true); ctx.lineTo(innerW / 2, topY + 20); ctx.closePath();
-      ctx.clip();
-      var liq = ctx.createLinearGradient(0, -30, 0, botY);
-      liq.addColorStop(0.0, '#6ee7b7'); liq.addColorStop(0.35, '#10b981'); liq.addColorStop(0.75, '#06b6d4'); liq.addColorStop(1.0, '#0284c7');
-      ctx.fillStyle = liq; ctx.fillRect(-innerW / 2 - 4, -30, innerW + 8, botY + 40);
-      ctx.beginPath(); ctx.ellipse(0, -30, innerW / 2, 18, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(209, 250, 229, 0.85)'; ctx.fill();
-      [[-24, 185, 16], [28, 130, 22], [-10, 65, 13], [20, 18, 10]].forEach(function(b) {
-        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fillStyle = 'rgba(255, 255, 255, 0.72)'; ctx.fill();
-      });
-      ctx.restore();
-      ctx.beginPath();
-      ctx.moveTo(-tubeW / 2, topY + 20); ctx.lineTo(-tubeW / 2, botY - tubeR);
-      ctx.arc(0, botY - tubeR, tubeR, Math.PI, 0, true); ctx.lineTo(tubeW / 2, topY + 20);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 16; ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(-124, topY - 12, 248, 42, 21);
-      ctx.fillStyle = '#f8fafc'; ctx.fill();
-      ctx.restore();
-      var pngUrl = c.toDataURL('image/png');
-      document.getElementById('appleTouchIcon').href = pngUrl;
-      document.getElementById('appleTouchIconPre').href = pngUrl;
-      document.getElementById('appFavicon').href = pngUrl;
-    } catch (e) {}
-  })();
-  </script>
   <style>
 :root {
   --bg-main: #f4f7fb;
