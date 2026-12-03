@@ -4,6 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ラボ・ロジカ（LAB LOGICA）- バーチャル理科室</title>
+  <link id="appFavicon" rel="icon" type="image/png" href="">
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="appleTouchIconPre" rel="apple-touch-icon-precomposed" href="">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ラボ・ロジカ">
+  <script>
+  (function(){
+    try {
+      var c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      var ctx = c.getContext('2d');
+      if (!ctx) return;
+      if (!ctx.roundRect) {
+        ctx.roundRect = function(x, y, w, h, r) {
+          r = Math.min(r || 0, w / 2, h / 2);
+          this.moveTo(x + r, y);
+          this.lineTo(x + w - r, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + r);
+          this.lineTo(x + w, y + h - r);
+          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          this.lineTo(x + r, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - r);
+          this.lineTo(x, y + r);
+          this.quadraticCurveTo(x, y, x + r, y);
+        };
+      }
+      ctx.scale(180 / 1024, 180 / 1024);
+      var W = 1024, H = 1024;
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0.0, '#06b6d4'); bg.addColorStop(0.45, '#2563eb'); bg.addColorStop(1.0, '#7c3aed');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      var aura = ctx.createRadialGradient(W * 0.5, H * 0.54, 40, W * 0.5, H * 0.54, 420);
+      aura.addColorStop(0.0, 'rgba(52, 211, 153, 0.35)'); aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.15)'); aura.addColorStop(1.0, 'rgba(124, 58, 237, 0.0)');
+      ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(W / 2 + 8, H / 2 + 12);
+      ctx.rotate(24 * Math.PI / 180);
+      var tubeW = 192, tubeR = 96, topY = -270, botY = 290;
+      ctx.beginPath();
+      ctx.moveTo(-tubeW / 2, topY + 20); ctx.lineTo(-tubeW / 2, botY - tubeR);
+      ctx.arc(0, botY - tubeR, tubeR, Math.PI, 0, true); ctx.lineTo(tubeW / 2, topY + 20); ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)'; ctx.fill();
+      ctx.save();
+      var pad = 14, innerW = tubeW - pad * 2, innerR = innerW / 2;
+      ctx.beginPath();
+      ctx.moveTo(-innerW / 2, topY + 20); ctx.lineTo(-innerW / 2, botY - tubeR);
+      ctx.arc(0, botY - tubeR, innerR, Math.PI, 0, true); ctx.lineTo(innerW / 2, topY + 20); ctx.closePath();
+      ctx.clip();
+      var liq = ctx.createLinearGradient(0, -30, 0, botY);
+      liq.addColorStop(0.0, '#6ee7b7'); liq.addColorStop(0.35, '#10b981'); liq.addColorStop(0.75, '#06b6d4'); liq.addColorStop(1.0, '#0284c7');
+      ctx.fillStyle = liq; ctx.fillRect(-innerW / 2 - 4, -30, innerW + 8, botY + 40);
+      ctx.beginPath(); ctx.ellipse(0, -30, innerW / 2, 18, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(209, 250, 229, 0.85)'; ctx.fill();
+      [[-24, 185, 16], [28, 130, 22], [-10, 65, 13], [20, 18, 10]].forEach(function(b) {
+        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fillStyle = 'rgba(255, 255, 255, 0.72)'; ctx.fill();
+      });
+      ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(-tubeW / 2, topY + 20); ctx.lineTo(-tubeW / 2, botY - tubeR);
+      ctx.arc(0, botY - tubeR, tubeR, Math.PI, 0, true); ctx.lineTo(tubeW / 2, topY + 20);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 16; ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-124, topY - 12, 248, 42, 21);
+      ctx.fillStyle = '#f8fafc'; ctx.fill();
+      ctx.restore();
+      var pngUrl = c.toDataURL('image/png');
+      document.getElementById('appleTouchIcon').href = pngUrl;
+      document.getElementById('appleTouchIconPre').href = pngUrl;
+      document.getElementById('appFavicon').href = pngUrl;
+    } catch (e) {}
+  })();
+  </script>
   <style>
 :root {
   --bg-main: #f4f7fb;
@@ -946,6 +1018,10 @@ button:focus-visible {
           <span>バイオ・ロジカへ戻る</span>
         </button>
       </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
+        <button type="button" class="icon-btn" onclick="openLogicaTransferModal()">📲 セーブ引き継ぎ</button>
+        <button type="button" class="icon-btn" onclick="logicaForceReload()">🔄 最新に更新</button>
+      </div>
     </main>
 
     <!-- 2. 教科選択画面 -->
@@ -1114,6 +1190,22 @@ button:focus-visible {
 
         <div class="setting-row">
           <div>
+            <div class="setting-label">📲 セーブデータの引き継ぎ</div>
+            <div class="setting-sub">Safari⇄ホーム画面PWA間で進行データをコピー＆復元します</div>
+          </div>
+          <button class="lab-btn secondary" id="btn-open-transfer" style="padding:10px 14px; font-size:0.88em;" onclick="openLogicaTransferModal()">引き継ぎ</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">🔄 アプリを最新に更新</div>
+            <div class="setting-sub">現在のデータを保存して最新版を再読み込みします</div>
+          </div>
+          <button class="lab-btn secondary" style="padding:10px 14px; font-size:0.88em;" onclick="logicaForceReload()">更新</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
             <div class="setting-label">🗑️ 進行データのリセット</div>
             <div class="setting-sub">体験済み・解放データを初期状態に戻します</div>
           </div>
@@ -1124,6 +1216,168 @@ button:focus-visible {
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 📲 セーブデータ引き継ぎモーダル -->
+  <style>
+    .logica-tr-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.72); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:99999; padding:16px; }
+    .logica-tr-backdrop.open { display:flex; }
+    .logica-tr-card { width:100%; max-width:460px; background:#ffffff; color:#0f172a; border-radius:18px; border:2px solid #0284c7; box-shadow:0 20px 50px rgba(0,0,0,0.45); overflow:hidden; font-family:inherit; }
+    .logica-tr-head { background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; font-weight:900; font-size:1rem; }
+    .logica-tr-close { background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:8px; cursor:pointer; font-weight:900; }
+    .logica-tr-body { padding:16px; display:flex; flex-direction:column; gap:12px; font-size:0.86rem; }
+    .logica-tr-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; }
+    .logica-tr-title { font-weight:900; color:#0369a1; margin-bottom:4px; }
+    .logica-tr-desc { font-size:0.78rem; color:#475569; margin-bottom:8px; line-height:1.45; }
+    .logica-tr-btn { width:100%; padding:10px 12px; border:none; border-radius:10px; font-weight:900; cursor:pointer; font-size:0.88rem; color:#fff; background:#0284c7; }
+    .logica-tr-btn.import { background:#7c3aed; margin-top:8px; }
+    .logica-tr-ta { width:100%; min-height:84px; padding:8px; border-radius:8px; border:1.5px solid #94a3b8; font-size:0.76rem; font-family:monospace; color:#0f172a; background:#fff; resize:vertical; }
+    .logica-tr-msg { font-size:0.78rem; font-weight:800; min-height:1.2em; color:#059669; }
+    .logica-tr-msg.err { color:#dc2626; }
+  </style>
+  <div id="logicaTransferModal" class="logica-tr-backdrop" onclick="if(event.target===this) closeLogicaTransferModal()">
+    <div class="logica-tr-card">
+      <div class="logica-tr-head">
+        <span>📲 セーブデータ引き継ぎ</span>
+        <button type="button" class="logica-tr-close" onclick="closeLogicaTransferModal()">✕</button>
+      </div>
+      <div class="logica-tr-body">
+        <div class="logica-tr-box">
+          <div class="logica-tr-title">1️⃣ 書き出し（クリップボードにコピー）</div>
+          <div class="logica-tr-desc">現在の進行データ（localStorage）をJSON形式でコピーします。</div>
+          <button type="button" class="logica-tr-btn" onclick="exportLogicaSaveData()">📋 セーブデータをコピー</button>
+        </div>
+        <div class="logica-tr-box">
+          <div class="logica-tr-title">2️⃣ 読み込み（貼り付けて復元）</div>
+          <div class="logica-tr-desc">コピーしたJSON文字列を下に貼り付けて「復元してリロード」を押してください。</div>
+          <textarea id="logicaTransferTextarea" class="logica-tr-ta" placeholder="ここにコピーしたセーブデータ（JSON）を貼り付け..."></textarea>
+          <button type="button" class="logica-tr-btn import" onclick="importLogicaSaveData()">📥 貼り付けたデータで復元（リロード）</button>
+        </div>
+        <button type="button" class="logica-tr-btn" style="background:#059669;" onclick="logicaForceReload()">🔄 アプリを最新に更新（再読み込み）</button>
+        <div id="logicaTransferMsg" class="logica-tr-msg"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var APP_ID = 'lab_logica';
+    var ALLOWED_KEYS = ['lab_logica_state_v1'];
+    function setMsg(text, isErr) {
+      var el = document.getElementById('logicaTransferMsg');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = 'logica-tr-msg' + (isErr ? ' err' : '');
+    }
+    window.openLogicaTransferModal = function() {
+      var m = document.getElementById('logicaTransferModal');
+      var ta = document.getElementById('logicaTransferTextarea');
+      if (ta) ta.value = '';
+      setMsg('', false);
+      if (m) m.classList.add('open');
+    };
+    window.closeLogicaTransferModal = function() {
+      var m = document.getElementById('logicaTransferModal');
+      if (m) m.classList.remove('open');
+    };
+    function copyTextFallback(text) {
+      var ta = document.getElementById('logicaTransferTextarea');
+      if (ta) { ta.value = text; ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch(_){} }
+      try {
+        if (document.execCommand('copy')) {
+          setMsg('✅ クリップボードにコピーしました！移行先で貼り付けてください。', false);
+          return;
+        }
+      } catch(_) {}
+      setMsg('📋 上の欄にデータを出力しました。全選択してコピーしてください。', false);
+    }
+    window.exportLogicaSaveData = function() {
+      try {
+        if (typeof saveState === 'function') saveState();
+        var data = {};
+        for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+          var k = ALLOWED_KEYS[i];
+          var v = localStorage.getItem(k);
+          if (v !== null) data[k] = v;
+        }
+        var payload = JSON.stringify({ app: APP_ID, version: 1, exportedAt: new Date().toISOString(), data: data });
+        var ta = document.getElementById('logicaTransferTextarea');
+        if (ta) ta.value = payload;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(function() {
+            setMsg('✅ クリップボードにコピーしました！移行先で貼り付けてください。', false);
+          }).catch(function() { copyTextFallback(payload); });
+        } else {
+          copyTextFallback(payload);
+        }
+      } catch (e) {
+        setMsg('❌ 書き出しに失敗しました。', true);
+      }
+    };
+    window.importLogicaSaveData = function() {
+      var ta = document.getElementById('logicaTransferTextarea');
+      var raw = ta ? ta.value.trim() : '';
+      if (!raw) { setMsg('⚠️ セーブデータを貼り付けてください。', true); return; }
+      if (raw.length > 500000) { setMsg('❌ データサイズが大きすぎます。', true); return; }
+      try {
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid');
+        var dataMap = null;
+        if (parsed.app && parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) {
+          if (parsed.app !== APP_ID) {
+            setMsg('❌ 別ゲーム（' + String(parsed.app) + '）のデータです。', true);
+            return;
+          }
+          dataMap = parsed.data;
+        } else if (parsed.completedExps !== undefined || parsed.settings !== undefined) {
+          dataMap = { lab_logica_state_v1: raw };
+        } else {
+          throw new Error('unknown');
+        }
+        var restoredCount = 0;
+        for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+          var k = ALLOWED_KEYS[i];
+          if (Object.prototype.hasOwnProperty.call(dataMap, k) && typeof dataMap[k] === 'string') {
+            localStorage.setItem(k, dataMap[k]);
+            restoredCount++;
+          }
+        }
+        if (restoredCount === 0) {
+          setMsg('⚠️ 復元可能なデータが見つかりませんでした。', true);
+          return;
+        }
+        setMsg('🎉 復元しました！ページを再読み込みします...', false);
+        setTimeout(function() { location.reload(); }, 400);
+      } catch (e) {
+        setMsg('❌ 無効なデータ形式です。コピーしたJSONをそのまま貼り付けてください。', true);
+      }
+    };
+    window.logicaForceReload = function() {
+      try { if (typeof saveState === 'function') saveState(); } catch(_) {}
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            regs.forEach(function(r) { try { r.update(); } catch(_) {} });
+          }).catch(function(){});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(k) { try { caches.delete(k); } catch(_) {} });
+          }).catch(function(){});
+        }
+      } catch(_) {}
+      setTimeout(function() {
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            var u = new URL(window.location.href);
+            u.searchParams.set('_v', String(Date.now()));
+            window.location.replace(u.toString());
+            return;
+          }
+        } catch(_) {}
+        window.location.reload();
+      }, 120);
+    };
+  })();
+  </script>
 
   <script>
 // ラボ・ロジカ（LAB LOGICA）全教科・全実験マスターデータ（33実験・16器具・33クイズ）
